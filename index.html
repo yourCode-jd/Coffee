@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Shop — Your Daily Coffee Ritual</title>
+  <meta name="description" content="Every cup is crafted from selected beans. Discover our handcrafted coffee menu, cozy cafés in New York and Los Angeles, and brewing guides from Coffee Shop.">
+  <meta name="theme-color" content="#49291c">
+  <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
+
+  <!-- Enable the loader before first paint (only with JS and when motion is allowed). -->
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('is-loading');
+    })(document.documentElement);
+  </script>
+
+  <!-- Open Graph / Twitter (og:url, og:image and canonical pending the production domain) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coffee Shop — Your Daily Coffee Ritual">
+  <meta property="og:description" content="Every cup is crafted from selected beans. Great coffee is more than a moment to pause, connect, and enjoy life.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts used above the fold -->
+  <link rel="preload" href="assets/fonts/boldonse-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bayon-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/lenis.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections/header.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/about.css">
+  <link rel="stylesheet" href="css/sections/menu.css">
+  <link rel="stylesheet" href="css/sections/why.css">
+  <link rel="stylesheet" href="css/sections/moment.css">
+  <link rel="stylesheet" href="css/sections/branch.css">
+  <link rel="stylesheet" href="css/sections/testimonials.css">
+  <link rel="stylesheet" href="css/sections/faq.css">
+  <link rel="stylesheet" href="css/sections/blog.css">
+  <link rel="stylesheet" href="css/sections/footer.css">
+
+  <script src="js/loader.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" type="module"></script>
+</head>
+<body>
+  <!-- Page loader: coffee bean split reveal (decorative) -->
+  <div class="loader" data-loader aria-hidden="true">
+    <div class="loader__panel loader__panel--left">
+      <div class="loader__fill"></div>
+      <picture class="loader__half">
+        <source type="image/avif" srcset="assets/images/intro/bean-half-left-746.avif 746w, assets/images/intro/bean-half-left-1492.avif 1492w" sizes="(max-aspect-ratio: 2/3) 122vw, (max-aspect-ratio: 8/5) 83vh, 52vw">
+        <source type="image/webp" srcset="assets/images/intro/bean-half-left-746.webp 746w, assets/images/intro/bean-half-left-1492.webp 1492w" sizes="(max-aspect-ratio: 2/3) 122vw, (max-aspect-ratio: 8/5) 83vh, 52vw">
+        <img src="assets/images/intro/bean-half-left-746.webp" width="746" height="900" alt="" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="loader__panel loader__panel--right">
+      <picture class="loader__half">
+        <source type="image/avif" srcset="assets/images/intro/bean-half-right-746.avif 746w, assets/images/intro/bean-half-right-1492.avif 1492w" sizes="(max-aspect-ratio: 2/3) 122vw, (max-aspect-ratio: 8/5) 83vh, 52vw">
+        <source type="image/webp" srcset="assets/images/intro/bean-half-right-746.webp 746w, assets/images/intro/bean-half-right-1492.webp 1492w" sizes="(max-aspect-ratio: 2/3) 122vw, (max-aspect-ratio: 8/5) 83vh, 52vw">
+        <img src="assets/images/intro/bean-half-right-746.webp" width="746" height="900" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="loader__fill"></div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Site header (Figma 50:377) ===== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="#top" aria-label="Coffee Shop, back to top">
+        <span class="logo__mark"><img src="assets/icons/logo-mark.svg" width="36" height="32" alt=""></span>
+        <span class="logo__text">Coffee</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list" role="list">
+          <li><a class="site-nav__link" href="#about">About</a></li>
+          <li><a class="site-nav__link" href="#menu">Menu</a></li>
+          <li><a class="site-nav__link" href="#branch">Branch</a></li>
+          <li><a class="site-nav__link" href="#blog">Blog</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn site-header__cta" href="#reservation">Reservation</a>
+
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
+        <span class="visually-hidden">Open menu</span>
+        <span class="menu-toggle__bar menu-toggle__bar--top" aria-hidden="true"></span>
+        <span class="menu-toggle__bar menu-toggle__bar--bottom" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- Below 1024px (proposed — no mobile design in Figma) -->
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Mobile">
+        <ul role="list">
+          <li><a class="mobile-menu__link" href="#about">About</a></li>
+          <li><a class="mobile-menu__link" href="#menu">Menu</a></li>
+          <li><a class="mobile-menu__link" href="#branch">Branch</a></li>
+          <li><a class="mobile-menu__link" href="#blog">Blog</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#reservation">Reservation</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero (Figma 50:370) ===== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <div class="hero__art hero__cup hero__cup--left" aria-hidden="true">
+          <picture class="hero__media">
+          <source type="image/avif" srcset="assets/images/hero/cup-side-395.avif 395w, assets/images/hero/cup-side-539.avif 539w" sizes="(max-width: 720px) 198px, 27.5vw">
+          <img src="assets/images/hero/cup-side-395.webp" srcset="assets/images/hero/cup-side-395.webp 395w, assets/images/hero/cup-side-539.webp 539w" sizes="(max-width: 720px) 198px, 27.5vw" width="395" height="532" alt="">
+        </picture>
+        </div>
+        <div class="hero__art hero__cup hero__cup--right" aria-hidden="true">
+          <picture class="hero__media">
+          <source type="image/avif" srcset="assets/images/hero/cup-side-395.avif 395w, assets/images/hero/cup-side-539.avif 539w" sizes="(max-width: 720px) 198px, 27.5vw">
+          <img src="assets/images/hero/cup-side-395.webp" srcset="assets/images/hero/cup-side-395.webp 395w, assets/images/hero/cup-side-539.webp 539w" sizes="(max-width: 720px) 198px, 27.5vw" width="395" height="532" alt="">
+        </picture>
+        </div>
+
+        <svg class="ribbon hero__art hero__ribbon" data-ribbon data-speed="40" data-direction="-1" viewBox="0 0 1440 900" aria-hidden="true" focusable="false">
+          <path class="ribbon__band" stroke-width="68" d="M-150.07 1114.3C-150.07 1114.3 96.67 777.42 369.3 734.47C603.85 697.51 721.73 880.79 959.81 862C1292.1 835.78 1649.93 468.3 1649.93 468.3"/>
+          <path id="hero-ribbon-path" fill="none" d="M-143.07 1113.38C-143.07 1113.38 101.81 776.98 372.36 734.09C605.14 697.18 722.13 880.2 958.4 861.44C1288.18 835.25 1643.3 468.3 1643.3 468.3"/>
+          <text class="ribbon__text" font-size="36" dominant-baseline="central"><textPath href="#hero-ribbon-path" data-phrase="Espresso - Americano - Cappuccino - Latte - Flat White - Macchiato - Mocha - Affogato - Cortado - Irish Coffee - Cold Brew - Nitro Cold Brew - ">Espresso - Americano - Cappuccino - Latte - Flat White - Macchiato - Mocha - Affogato - Cortado - Irish Coffee - Cold Brew - Nitro Cold Brew - Espresso - Americano - Cappuccino - Latte - Flat White - Macchiato - Mocha - Affogato - Cortado - Irish Coffee - Cold Brew - Nitro Cold Brew - Espresso - Americano - Cappuccino - Latte - Flat White - Macchiato - Mocha - Affogato - Cortado - Irish Coffee - Cold Brew - Nitro Cold Brew - </textPath></text>
+        </svg>
+
+        <div class="hero__art hero__cup hero__cup--center">
+          <picture class="hero__media">
+          <source type="image/avif" srcset="assets/images/hero/cup-center-426.avif 426w, assets/images/hero/cup-center-563.avif 563w" sizes="(max-width: 720px) 213px, 29.6vw">
+          <img src="assets/images/hero/cup-center-426.webp" srcset="assets/images/hero/cup-center-426.webp 426w, assets/images/hero/cup-center-563.webp 563w" sizes="(max-width: 720px) 213px, 29.6vw" width="426" height="592" alt="Takeaway coffee cup with a yellow lid" fetchpriority="high">
+        </picture>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span class="hero__line-inner">Your daily</span></span>
+          <span class="hero__line"><span class="hero__line-inner">coffee ritual</span></span>
+        </h1>
+
+        <div class="hero__art hero__splash hero__splash--left" aria-hidden="true">
+          <picture class="hero__media">
+          <source type="image/avif" srcset="assets/images/hero/splash-soft-247.avif 247w, assets/images/hero/splash-soft-396.avif 396w" sizes="(max-width: 720px) 124px, 17.2vw">
+          <img src="assets/images/hero/splash-soft-247.webp" srcset="assets/images/hero/splash-soft-247.webp 247w, assets/images/hero/splash-soft-396.webp 396w" sizes="(max-width: 720px) 124px, 17.2vw" width="247" height="323" alt="">
+        </picture>
+        </div>
+        <div class="hero__art hero__splash hero__splash--right" aria-hidden="true">
+          <picture class="hero__media">
+          <source type="image/avif" srcset="assets/images/hero/splash-soft-247.avif 247w, assets/images/hero/splash-soft-396.avif 396w" sizes="(max-width: 720px) 124px, 17.2vw">
+          <img src="assets/images/hero/splash-soft-247.webp" srcset="assets/images/hero/splash-soft-247.webp 247w, assets/images/hero/splash-soft-396.webp 396w" sizes="(max-width: 720px) 124px, 17.2vw" width="247" height="323" alt="">
+        </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About (Figma 50:403) ===== -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 class="visually-hidden" id="about-title">About Coffee Shop</h2>
+      <p class="about__statement" data-split>
+        <span class="about__line">At Coffee Shop, every <span class="about__pill about__pill--bean" aria-hidden="true"><picture>
+            <source type="image/avif" srcset="assets/images/about/pill-bean-125.avif 125w, assets/images/about/pill-bean-250.avif 250w" sizes="(max-width: 767px) 73px, (min-width: 1920px) 167px, 8.7vw">
+            <img src="assets/images/about/pill-bean-125.webp" srcset="assets/images/about/pill-bean-125.webp 125w, assets/images/about/pill-bean-250.webp 250w" sizes="(max-width: 767px) 73px, (min-width: 1920px) 167px, 8.7vw" width="125" height="86" alt="" loading="lazy" decoding="async">
+          </picture></span></span>
+        <span class="about__line">cup is crafted from selected</span>
+        <span class="about__line">beans. Great coffee is more</span>
+        <span class="about__line">than a <span class="about__pill about__pill--cups" aria-hidden="true"><picture>
+            <source type="image/avif" srcset="assets/images/about/pill-cups-180.avif 180w, assets/images/about/pill-cups-360.avif 360w" sizes="(max-width: 767px) 105px, (min-width: 1920px) 240px, 12.5vw">
+            <img src="assets/images/about/pill-cups-180.webp" srcset="assets/images/about/pill-cups-180.webp 180w, assets/images/about/pill-cups-360.webp 360w" sizes="(max-width: 767px) 105px, (min-width: 1920px) 240px, 12.5vw" width="180" height="86" alt="" loading="lazy" decoding="async">
+          </picture></span> moment to pause,</span>
+        <span class="about__line">connect, and enjoy life.</span>
+      </p>
+      <div class="about__cup">
+        <picture class="about__cup-media">
+          <source type="image/avif" srcset="assets/images/about/cup-render-670.avif 670w, assets/images/about/cup-render-1022.avif 1022w" sizes="(max-width: 767px) 88vw, (min-width: 1920px) 893px, 46.5vw">
+          <img src="assets/images/about/cup-render-670.webp" srcset="assets/images/about/cup-render-670.webp 670w, assets/images/about/cup-render-1022.webp 1022w" sizes="(max-width: 767px) 88vw, (min-width: 1920px) 893px, 46.5vw" width="670" height="580" alt="Takeaway coffee cup standing on the word CUP" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </section>
+
+    <!-- ===== Menu (Figma 50:416) ===== -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <h2 class="section-title" id="menu-title" data-reveal-lines>
+          <span class="section-title__line"><span>Find your</span></span>
+          <span class="section-title__line"><span>perfect brew</span></span>
+        </h2>
+        <ul class="menu__grid" role="list">
+          <li class="menu-card">
+            <article class="menu-card__inner">
+              <picture class="menu-card__media" style="--w: 266; --h: 400">
+                <source type="image/avif" srcset="assets/images/menu/classic-latte-266.avif 266w, assets/images/menu/classic-latte-532.avif 532w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.648), (max-width: 1199px) calc((50vw - 92px) * 0.648), 266px">
+                <img src="assets/images/menu/classic-latte-266.webp" srcset="assets/images/menu/classic-latte-266.webp 266w, assets/images/menu/classic-latte-532.webp 532w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.648), (max-width: 1199px) calc((50vw - 92px) * 0.648), 266px" width="266" height="400" alt="Classic latte in a glass with a milk splash" loading="lazy" decoding="async">
+              </picture>
+              <div class="menu-card__body">
+                <h3 class="menu-card__name">Classic Latte</h3>
+                <p class="menu-card__price"><data value="5.80">$5.80</data></p>
+              </div>
+            </article>
+          </li>
+          <li class="menu-card">
+            <article class="menu-card__inner">
+              <picture class="menu-card__media" style="--w: 273; --h: 410">
+                <source type="image/avif" srcset="assets/images/menu/signature-espresso-273.avif 273w, assets/images/menu/signature-espresso-546.avif 546w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.665), (max-width: 1199px) calc((50vw - 92px) * 0.665), 273px">
+                <img src="assets/images/menu/signature-espresso-273.webp" srcset="assets/images/menu/signature-espresso-273.webp 273w, assets/images/menu/signature-espresso-546.webp 546w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.665), (max-width: 1199px) calc((50vw - 92px) * 0.665), 273px" width="273" height="410" alt="Signature espresso in a glass with a stirrer" loading="lazy" decoding="async">
+              </picture>
+              <div class="menu-card__body">
+                <h3 class="menu-card__name">Signature Espresso</h3>
+                <p class="menu-card__price"><data value="3.90">$3.90</data></p>
+              </div>
+            </article>
+          </li>
+          <li class="menu-card">
+            <article class="menu-card__inner">
+              <picture class="menu-card__media" style="--w: 263; --h: 408">
+                <source type="image/avif" srcset="assets/images/menu/caramel-macchiato-263.avif 263w, assets/images/menu/caramel-macchiato-526.avif 526w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.640), (max-width: 1199px) calc((50vw - 92px) * 0.640), 263px">
+                <img src="assets/images/menu/caramel-macchiato-263.webp" srcset="assets/images/menu/caramel-macchiato-263.webp 263w, assets/images/menu/caramel-macchiato-526.webp 526w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.640), (max-width: 1199px) calc((50vw - 92px) * 0.640), 263px" width="263" height="408" alt="Caramel macchiato topped with caramel drizzle" loading="lazy" decoding="async">
+              </picture>
+              <div class="menu-card__body">
+                <h3 class="menu-card__name">Caramel Macchiato</h3>
+                <p class="menu-card__price"><data value="6.70">$6.70</data></p>
+              </div>
+            </article>
+          </li>
+          <li class="menu-card">
+            <article class="menu-card__inner">
+              <picture class="menu-card__media" style="--w: 281; --h: 422">
+                <source type="image/avif" srcset="assets/images/menu/vanilla-cold-brew-281.avif 281w, assets/images/menu/vanilla-cold-brew-562.avif 562w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.684), (max-width: 1199px) calc((50vw - 92px) * 0.684), 281px">
+                <img src="assets/images/menu/vanilla-cold-brew-281.webp" srcset="assets/images/menu/vanilla-cold-brew-281.webp 281w, assets/images/menu/vanilla-cold-brew-562.webp 562w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.684), (max-width: 1199px) calc((50vw - 92px) * 0.684), 281px" width="281" height="422" alt="Vanilla cold brew over ice" loading="lazy" decoding="async">
+              </picture>
+              <div class="menu-card__body">
+                <h3 class="menu-card__name">Vanilla Cold Brew</h3>
+                <p class="menu-card__price"><data value="6.50">$6.50</data></p>
+              </div>
+            </article>
+          </li>
+          <li class="menu-card">
+            <article class="menu-card__inner">
+              <picture class="menu-card__media" style="--w: 247; --h: 390">
+                <source type="image/avif" srcset="assets/images/menu/velvet-mocha-247.avif 247w, assets/images/menu/velvet-mocha-494.avif 494w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.601), (max-width: 1199px) calc((50vw - 92px) * 0.601), 247px">
+                <img src="assets/images/menu/velvet-mocha-247.webp" srcset="assets/images/menu/velvet-mocha-247.webp 247w, assets/images/menu/velvet-mocha-494.webp 494w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.601), (max-width: 1199px) calc((50vw - 92px) * 0.601), 247px" width="247" height="390" alt="Velvet mocha with a chocolate swirl" loading="lazy" decoding="async">
+              </picture>
+              <div class="menu-card__body">
+                <h3 class="menu-card__name">Velvet Mocha</h3>
+                <p class="menu-card__price"><data value="7.20">$7.20</data></p>
+              </div>
+            </article>
+          </li>
+          <li class="menu-card">
+            <article class="menu-card__inner">
+              <picture class="menu-card__media" style="--w: 267; --h: 416">
+                <source type="image/avif" srcset="assets/images/menu/hazelnut-cappuccino-267.avif 267w, assets/images/menu/hazelnut-cappuccino-534.avif 534w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.650), (max-width: 1199px) calc((50vw - 92px) * 0.650), 267px">
+                <img src="assets/images/menu/hazelnut-cappuccino-267.webp" srcset="assets/images/menu/hazelnut-cappuccino-267.webp 267w, assets/images/menu/hazelnut-cappuccino-534.webp 534w" sizes="(max-width: 639px) calc((100vw - 48px) * 0.650), (max-width: 1199px) calc((50vw - 92px) * 0.650), 267px" width="267" height="416" alt="Hazelnut cappuccino with vanilla pods" loading="lazy" decoding="async">
+              </picture>
+              <div class="menu-card__body">
+                <h3 class="menu-card__name">Hazelnut Cappuccino</h3>
+                <p class="menu-card__price"><data value="6.30">$6.30</data></p>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <div class="menu__action">
+          <a class="btn" href="#" data-todo="menu-page-url">Explore menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Why choose us (Figma 50:451) ===== -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="why__stage">
+        <div class="why__art why__cup" aria-hidden="true">
+          <picture class="why__media">
+            <source type="image/avif" srcset="assets/images/hero/cup-center-426.avif 426w, assets/images/hero/cup-center-563.avif 563w" sizes="(max-width: 720px) 216px, (min-width: 1920px) 576px, 30vw">
+            <img src="assets/images/hero/cup-center-426.webp" srcset="assets/images/hero/cup-center-426.webp 426w, assets/images/hero/cup-center-563.webp 563w" sizes="(max-width: 720px) 216px, (min-width: 1920px) 576px, 30vw" width="432" height="600" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <h2 class="section-title why__title" id="why-title">
+          <span class="section-title__line"><span>Every cup,</span></span>
+          <span class="section-title__line"><span>perfectly brewed</span></span>
+        </h2>
+        <ul class="why__cards" role="list">
+          <li class="why-card why-card--beans">
+            <h3 class="why-card__title">Premium Coffee Beans</h3>
+            <p class="why-card__text">Only carefully selected beans for consistently exceptional flavor in every cup served.</p>
+          </li>
+          <li class="why-card why-card--baristas">
+            <h3 class="why-card__title">Expert Baristas</h3>
+            <p class="why-card__text">Every Cup Is Handcrafted With Precision And Passion, Delivering Rich Flavor In Every Sip.</p>
+          </li>
+          <li class="why-card why-card--fresh">
+            <h3 class="why-card__title">Fresh Every Day</h3>
+            <p class="why-card__text">Freshly Brewed Coffee Prepared Whenever You Order For The Perfect Taste Experience.</p>
+          </li>
+          <li class="why-card why-card--cozy">
+            <h3 class="why-card__title">Cozy Cafe Experience</h3>
+            <p class="why-card__text">Relax in a thoughtfully designed space made for work, meetings, and everyday moments.</p>
+          </li>
+        </ul>
+        <div class="why__art why__splash why__splash--top" aria-hidden="true">
+          <picture class="why__media">
+            <source type="image/avif" srcset="assets/images/shared/splash-247.avif 247w, assets/images/shared/splash-396.avif 396w" sizes="(max-width: 720px) 150px, (min-width: 1920px) 400px, 20.8vw">
+            <img src="assets/images/shared/splash-247.webp" srcset="assets/images/shared/splash-247.webp 247w, assets/images/shared/splash-396.webp 396w" sizes="(max-width: 720px) 150px, (min-width: 1920px) 400px, 20.8vw" width="247" height="323" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="why__art why__splash why__splash--bottom" aria-hidden="true">
+          <picture class="why__media">
+            <source type="image/avif" srcset="assets/images/shared/splash-247.avif 247w, assets/images/shared/splash-396.avif 396w" sizes="(max-width: 720px) 150px, (min-width: 1920px) 400px, 20.8vw">
+            <img src="assets/images/shared/splash-247.webp" srcset="assets/images/shared/splash-247.webp 247w, assets/images/shared/splash-396.webp 396w" sizes="(max-width: 720px) 150px, (min-width: 1920px) 400px, 20.8vw" width="247" height="323" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Coffee moment (Figma 50:468) ===== -->
+    <section class="moment" id="moment" aria-labelledby="moment-title">
+      <div class="moment__stage">
+        <h2 class="section-title moment__title" id="moment-title">
+          <span class="section-title__line"><span>Crafted for</span></span>
+          <span class="section-title__line"><span>every moment</span></span>
+        </h2>
+        <ul class="moment__photos" role="list">
+          <li class="moment__photo moment__photo--1">
+            <picture>
+              <source type="image/avif" srcset="assets/images/moment/interior-1-340.avif 340w, assets/images/moment/interior-1-680.avif 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw">
+              <img src="assets/images/moment/interior-1-340.webp" srcset="assets/images/moment/interior-1-340.webp 340w, assets/images/moment/interior-1-680.webp 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw" width="340" height="410" alt="Two friends talking over coffee in a bright café with city views" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="moment__photo moment__photo--2">
+            <picture>
+              <source type="image/avif" srcset="assets/images/moment/interior-2-340.avif 340w, assets/images/moment/interior-2-680.avif 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw">
+              <img src="assets/images/moment/interior-2-340.webp" srcset="assets/images/moment/interior-2-340.webp 340w, assets/images/moment/interior-2-680.webp 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw" width="340" height="410" alt="Latte and notebook on a window table beneath a "Coffee moment, better moment" sign" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="moment__photo moment__photo--3">
+            <picture>
+              <source type="image/avif" srcset="assets/images/moment/interior-3-340.avif 340w, assets/images/moment/interior-3-680.avif 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw">
+              <img src="assets/images/moment/interior-3-340.webp" srcset="assets/images/moment/interior-3-340.webp 340w, assets/images/moment/interior-3-680.webp 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw" width="340" height="410" alt="Café interior with sculpted arches, hanging plants and round tables" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="moment__photo moment__photo--4">
+            <picture>
+              <source type="image/avif" srcset="assets/images/moment/interior-4-340.avif 340w, assets/images/moment/interior-4-680.avif 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw">
+              <img src="assets/images/moment/interior-4-340.webp" srcset="assets/images/moment/interior-4-340.webp 340w, assets/images/moment/interior-4-680.webp 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw" width="340" height="410" alt="Lounge seating around a marble table under a curved ceiling" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="moment__photo moment__photo--5">
+            <picture>
+              <source type="image/avif" srcset="assets/images/moment/interior-5-340.avif 340w, assets/images/moment/interior-5-680.avif 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw">
+              <img src="assets/images/moment/interior-5-340.webp" srcset="assets/images/moment/interior-5-340.webp 340w, assets/images/moment/interior-5-680.webp 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw" width="340" height="410" alt="Coffee counter with pendant lights and a mountain view" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="moment__photo moment__photo--6">
+            <picture>
+              <source type="image/avif" srcset="assets/images/moment/interior-6-340.avif 340w, assets/images/moment/interior-6-680.avif 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw">
+              <img src="assets/images/moment/interior-6-340.webp" srcset="assets/images/moment/interior-6-340.webp 340w, assets/images/moment/interior-6-680.webp 680w" sizes="(max-width: 767px) 45vw, (min-width: 1920px) 453px, 23.6vw" width="340" height="410" alt="Man relaxing in an armchair with a cup of coffee" loading="lazy" decoding="async">
+            </picture>
+          </li>
+        </ul>
+        <div class="moment__mark" aria-hidden="true">
+          <div class="moment__piece moment__splash moment__splash--left">
+            <picture>
+              <source type="image/avif" srcset="assets/images/shared/splash-247.avif 247w, assets/images/shared/splash-396.avif 396w" sizes="(max-width: 720px) 96px, (min-width: 1920px) 256px, 13.3vw">
+              <img src="assets/images/shared/splash-247.webp" srcset="assets/images/shared/splash-247.webp 247w, assets/images/shared/splash-396.webp 396w" sizes="(max-width: 720px) 96px, (min-width: 1920px) 256px, 13.3vw" width="247" height="323" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="moment__piece moment__splash moment__splash--right">
+            <picture>
+              <source type="image/avif" srcset="assets/images/shared/splash-247.avif 247w, assets/images/shared/splash-396.avif 396w" sizes="(max-width: 720px) 96px, (min-width: 1920px) 256px, 13.3vw">
+              <img src="assets/images/shared/splash-247.webp" srcset="assets/images/shared/splash-247.webp 247w, assets/images/shared/splash-396.webp 396w" sizes="(max-width: 720px) 96px, (min-width: 1920px) 256px, 13.3vw" width="247" height="323" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="moment__piece moment__word">
+            <picture>
+              <source type="image/avif" srcset="assets/images/moment/coffee-wordmark-490.avif 490w, assets/images/moment/coffee-wordmark-845.avif 845w" sizes="(max-width: 720px) 245px, (min-width: 1920px) 653px, 34vw">
+              <img src="assets/images/moment/coffee-wordmark-490.webp" srcset="assets/images/moment/coffee-wordmark-490.webp 490w, assets/images/moment/coffee-wordmark-845.webp 845w" sizes="(max-width: 720px) 245px, (min-width: 1920px) 653px, 34vw" width="490" height="200" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="moment__piece moment__cup">
+            <picture>
+              <source type="image/avif" srcset="assets/images/shared/cup-mc-132.avif 132w, assets/images/shared/cup-mc-304.avif 304w" sizes="(max-width: 720px) 33px, (min-width: 1920px) 88px, 4.6vw">
+              <img src="assets/images/shared/cup-mc-132.webp" srcset="assets/images/shared/cup-mc-132.webp 132w, assets/images/shared/cup-mc-304.webp 304w" sizes="(max-width: 720px) 33px, (min-width: 1920px) 88px, 4.6vw" width="66" height="90" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Branch (Figma 50:481) ===== -->
+    <section class="branch" id="branch" aria-label="Our branches">
+      <div class="container">
+        <h2 class="section-title" id="branch-title">
+          <span class="section-title__line"><span>Find your</span></span>
+          <span class="section-title__line"><span>perfect brew</span></span>
+        </h2>
+        <ul class="branch__grid" role="list">
+          <li>
+            <article class="branch-card">
+              <div class="branch-card__media">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/branch/reserve-coffee-shop-596.avif 596w, assets/images/branch/reserve-coffee-shop-1192.avif 1192w" sizes="(max-width: 1023px) min(calc(100vw - 80px), 596px), (min-width: 1440px) 596px, calc(50vw - 123px)">
+                  <img src="assets/images/branch/reserve-coffee-shop-596.webp" srcset="assets/images/branch/reserve-coffee-shop-596.webp 596w, assets/images/branch/reserve-coffee-shop-1192.webp 1192w" sizes="(max-width: 1023px) min(calc(100vw - 80px), 596px), (min-width: 1440px) 596px, calc(50vw - 123px)" width="596" height="392" alt="Overhead view of The Reserve Coffee Shop: curved bar, lounge seating and a spiral staircase" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="branch-card__body">
+                <div class="branch-card__head">
+                  <h3 class="branch-card__name">The Reserve Coffee Shop</h3>
+                  <a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=245+Madison+Avenue+New+York%2C+NY+10016" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> to The Reserve Coffee Shop (opens in a new tab)</span></a>
+                </div>
+                <div class="branch-card__info">
+                  <address class="branch-card__address">
+                    <span>245 Madison Avenue</span>
+                    <span>New York, NY 10016</span>
+                    <span class="branch-card__divider" aria-hidden="true"></span>
+                  </address>
+                  <p class="branch-card__hours">
+                    <span>Monday – Sunday</span>
+                    <span>7:00 AM – 9:00 PM</span>
+                  </p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="branch-card">
+              <div class="branch-card__media">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/branch/roast-studio-596.avif 596w, assets/images/branch/roast-studio-1192.avif 1192w" sizes="(max-width: 1023px) min(calc(100vw - 80px), 596px), (min-width: 1440px) 596px, calc(50vw - 123px)">
+                  <img src="assets/images/branch/roast-studio-596.webp" srcset="assets/images/branch/roast-studio-596.webp 596w, assets/images/branch/roast-studio-1192.webp 1192w" sizes="(max-width: 1023px) min(calc(100vw - 80px), 596px), (min-width: 1440px) 596px, calc(50vw - 123px)" width="596" height="392" alt="Overhead view of The Roast Studio: sculpted counter, plants and a round window" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="branch-card__body">
+                <div class="branch-card__head">
+                  <h3 class="branch-card__name">The Roast Studio</h3>
+                  <a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=742+Sunset+Boulevard+Los+Angeles%2C+CA+90028" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> to The Roast Studio (opens in a new tab)</span></a>
+                </div>
+                <div class="branch-card__info">
+                  <address class="branch-card__address">
+                    <span>742 Sunset Boulevard,</span>
+                    <span>Los Angeles, CA 90028</span>
+                    <span class="branch-card__divider" aria-hidden="true"></span>
+                  </address>
+                  <p class="branch-card__hours">
+                    <span>Monday – Sunday</span>
+                    <span>6:30 AM – 10:00 PM</span>
+                  </p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials (Figma 50:516, V1) ===== -->
+    <section class="testi" id="testimonials" aria-labelledby="testi-title">
+      <div class="testi__stage">
+        <div class="testi__art testi__splash testi__splash--left" aria-hidden="true">
+          <picture class="testi__media">
+            <source type="image/avif" srcset="assets/images/shared/splash-247.avif 247w, assets/images/shared/splash-396.avif 396w" sizes="(max-width: 720px) 160px, (min-width: 1920px) 425px, 22.2vw">
+            <img src="assets/images/shared/splash-247.webp" srcset="assets/images/shared/splash-247.webp 247w, assets/images/shared/splash-396.webp 396w" sizes="(max-width: 720px) 160px, (min-width: 1920px) 425px, 22.2vw" width="247" height="323" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="testi__art testi__splash testi__splash--right" aria-hidden="true">
+          <picture class="testi__media">
+            <source type="image/avif" srcset="assets/images/shared/splash-247.avif 247w, assets/images/shared/splash-396.avif 396w" sizes="(max-width: 720px) 160px, (min-width: 1920px) 425px, 22.2vw">
+            <img src="assets/images/shared/splash-247.webp" srcset="assets/images/shared/splash-247.webp 247w, assets/images/shared/splash-396.webp 396w" sizes="(max-width: 720px) 160px, (min-width: 1920px) 425px, 22.2vw" width="247" height="323" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <h2 class="section-title testi__title" id="testi-title">
+          <span class="section-title__line"><span>Loved by</span></span>
+          <span class="section-title__line"><span>coffee lovers</span></span>
+        </h2>
+        <div class="testi__board">
+          <picture class="testi__tray" aria-hidden="true">
+            <source type="image/avif" srcset="assets/images/testimonials/wooden-tray-910.avif 910w, assets/images/testimonials/wooden-tray-1536.avif 1536w" sizes="(max-width: 767px) 100vw, (min-width: 1920px) 1213px, 63.2vw">
+            <img src="assets/images/testimonials/wooden-tray-910.webp" srcset="assets/images/testimonials/wooden-tray-910.webp 910w, assets/images/testimonials/wooden-tray-1536.webp 1536w" sizes="(max-width: 767px) 100vw, (min-width: 1920px) 1213px, 63.2vw" width="910" height="498" alt="" loading="lazy" decoding="async">
+          </picture>
+          <figure class="testi__quote">
+            <div class="testi__mark" aria-hidden="true"><img src="assets/icons/quote-mark.svg" width="56" height="44" alt=""></div>
+            <blockquote class="testi__text">
+              <p>The Quality Is Impressive. From Smooth Espresso To Handcrafted Lattes, Every Cup Reflects Care. The Staff Is Friendly And Welcoming. The Quality Is Impressive. From Smooth.</p>
+            </blockquote>
+            <figcaption class="testi__author">
+              <span class="testi__name">Sebastian Kingsley</span>
+              <span class="testi__role">Remote professional</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ (Figma 50:529) ===== -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 class="section-title" id="faq-title">
+          <span class="section-title__line"><span>Everything you</span></span>
+          <span class="section-title__line"><span>need to know</span></span>
+        </h2>
+        <ul class="faq__list" role="list" data-faq>
+          <li class="faq-item is-open">
+            <h3 class="faq-item__heading">
+              <button class="faq-item__toggle" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+                <span>Do You Offer Takeaway And Grab-To-Go Orders?</span>
+                <svg class="faq-item__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.5" d="M18 25.98V10m-6 12.299L18 26l6-3.701"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq-item__inner">
+                <p class="faq-item__answer">Yes. All of our handcrafted beverages and selected bakery items are available for takeaway. Simply place your order at the counter or online, and we'll prepare it fresh so you can enjoy your favorite coffee wherever you go.</p>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3 class="faq-item__heading">
+              <button class="faq-item__toggle" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                <span>Are Your Coffee Beans Freshly Roasted Every Day?</span>
+                <svg class="faq-item__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.5" d="M18 25.98V10m-6 12.299L18 26l6-3.701"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__panel" id="faq-a2" role="region" aria-labelledby="faq-q2" inert>
+              <div class="faq-item__inner">
+                <p class="faq-item__answer" data-todo="faq-copy">We roast in small batches and brew every cup to order, so the coffee in your cup is always at its freshest.</p>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3 class="faq-item__heading">
+              <button class="faq-item__toggle" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                <span>Do You Provide Dairy-Free And Vegan Milk Options?</span>
+                <svg class="faq-item__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.5" d="M18 25.98V10m-6 12.299L18 26l6-3.701"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__panel" id="faq-a3" role="region" aria-labelledby="faq-q3" inert>
+              <div class="faq-item__inner">
+                <p class="faq-item__answer" data-todo="faq-copy">Yes. Ask at the counter for our plant-based milks, which can be swapped into any drink on the menu.</p>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3 class="faq-item__heading">
+              <button class="faq-item__toggle" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                <span>Can I Order Coffee Online For Pickup Or Delivery?</span>
+                <svg class="faq-item__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.5" d="M18 25.98V10m-6 12.299L18 26l6-3.701"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__panel" id="faq-a4" role="region" aria-labelledby="faq-q4" inert>
+              <div class="faq-item__inner">
+                <p class="faq-item__answer" data-todo="faq-copy">Yes. Order online and pick up at your chosen branch; delivery is available in selected areas.</p>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3 class="faq-item__heading">
+              <button class="faq-item__toggle" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                <span>Do You Offer Complimentary Wi-Fi For Customers?</span>
+                <svg class="faq-item__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.5" d="M18 25.98V10m-6 12.299L18 26l6-3.701"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__panel" id="faq-a5" role="region" aria-labelledby="faq-q5" inert>
+              <div class="faq-item__inner">
+                <p class="faq-item__answer" data-todo="faq-copy">Yes. Free Wi-Fi is available at every branch, making our spaces easy to use for work, meetings and everyday moments.</p>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3 class="faq-item__heading">
+              <button class="faq-item__toggle" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                <span>Do You Serve Fresh Pastries And Light Snacks?</span>
+                <svg class="faq-item__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.5" d="M18 25.98V10m-6 12.299L18 26l6-3.701"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__panel" id="faq-a6" role="region" aria-labelledby="faq-q6" inert>
+              <div class="faq-item__inner">
+                <p class="faq-item__answer" data-todo="faq-copy">Yes. We offer a daily selection of fresh pastries and light bites that pair perfectly with your coffee.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Blog (Figma 50:563) ===== -->
+    <section class="blog" id="blog" aria-labelledby="blog-title">
+      <div class="container">
+        <h2 class="section-title" id="blog-title">
+          <span class="section-title__line"><span>Discover the</span></span>
+          <span class="section-title__line"><span>coffee world</span></span>
+        </h2>
+        <ul class="blog__grid" role="list">
+          <li>
+            <article class="blog-card">
+              <div class="blog-card__media">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/blog/pour-over-480.avif 480w, assets/images/blog/pour-over-960.avif 960w" sizes="(max-width: 1023px) min(calc(100vw - 64px), 464px), (min-width: 1440px) 395px, calc(33vw - 74px)">
+                  <img src="assets/images/blog/pour-over-480.webp" srcset="assets/images/blog/pour-over-480.webp 480w, assets/images/blog/pour-over-960.webp 960w" sizes="(max-width: 1023px) min(calc(100vw - 64px), 464px), (min-width: 1440px) 395px, calc(33vw - 74px)" width="395" height="320" alt="Three bowls of light, medium and dark roast beans beside a grinder and a cup of coffee" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="blog-card__body">
+                <p class="blog-card__meta">
+                  <span>Brewing guide</span>
+                  <span class="blog-card__divider" aria-hidden="true"></span>
+                  <time datetime="2026-07-18">July 18, 2026</time>
+                </p>
+                <h3 class="blog-card__title">Master the perfect pour-over coffee at home today</h3>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="blog-card">
+              <div class="blog-card__media">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/blog/beans-espresso-vs-latte-480.avif 480w, assets/images/blog/beans-espresso-vs-latte-960.avif 960w" sizes="(max-width: 1023px) min(calc(100vw - 64px), 464px), (min-width: 1440px) 395px, calc(33vw - 74px)">
+                  <img src="assets/images/blog/beans-espresso-vs-latte-480.webp" srcset="assets/images/blog/beans-espresso-vs-latte-480.webp 480w, assets/images/blog/beans-espresso-vs-latte-960.webp 960w" sizes="(max-width: 1023px) min(calc(100vw - 64px), 464px), (min-width: 1440px) 395px, calc(33vw - 74px)" width="395" height="320" alt="An espresso and a latte side by side, marked “VS”" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="blog-card__body">
+                <p class="blog-card__meta">
+                  <span>Coffee beans</span>
+                  <span class="blog-card__divider" aria-hidden="true"></span>
+                  <time datetime="2026-07-10">July 10, 2026</time>
+                </p>
+                <h3 class="blog-card__title">Choosing the right coffee beans for your unique taste</h3>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="blog-card">
+              <div class="blog-card__media">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/blog/coffee-guide-480.avif 480w, assets/images/blog/coffee-guide-960.avif 960w" sizes="(max-width: 1023px) min(calc(100vw - 64px), 464px), (min-width: 1440px) 395px, calc(33vw - 74px)">
+                  <img src="assets/images/blog/coffee-guide-480.webp" srcset="assets/images/blog/coffee-guide-480.webp 480w, assets/images/blog/coffee-guide-960.webp 960w" sizes="(max-width: 1023px) min(calc(100vw - 64px), 464px), (min-width: 1440px) 395px, calc(33vw - 74px)" width="395" height="320" alt="Coffee beans spilling from a burlap sack next to a grinder and a cup" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="blog-card__body">
+                <p class="blog-card__meta">
+                  <span>Coffee guide</span>
+                  <span class="blog-card__divider" aria-hidden="true"></span>
+                  <time datetime="2026-07-03">July 03, 2026</time>
+                </p>
+                <h3 class="blog-card__title">Espresso vs latte: which one is right for you today?</h3>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer (Figma 50:590) ===== -->
+  <footer class="site-footer">
+    <svg class="ribbon site-footer__ribbon" data-ribbon data-speed="40" data-direction="1" viewBox="0 0 1440 900" aria-hidden="true" focusable="false">
+      <path class="ribbon__band" stroke-width="92" d="M-150.04 466.58C-150.04 466.58 96.7 129.7 369.33 86.74C603.88 49.78 721.76 233.07 959.84 214.28C1292.13 188.05 1649.96 -179.42 1649.96 -179.42"/>
+      <path id="footer-ribbon-path" fill="none" d="M-143.04 465.66C-143.04 465.66 101.83 129.26 372.39 86.36C605.17 49.46 722.15 232.48 958.43 213.72C1288.21 187.53 1643.32 -179.42 1643.32 -179.42"/>
+      <text class="ribbon__text" font-size="48" dominant-baseline="central"><textPath href="#footer-ribbon-path" data-phrase="Espresso - Americano - Cappuccino - Latte - Flat White - Macchiato - Mocha - Affogato - Cortado, Irish Coffee, Cold Brew, Nitro Cold Brew - ">Espresso - Americano - Cappuccino - Latte - Flat White - Macchiato - Mocha - Affogato - Cortado, Irish Coffee, Cold Brew, Nitro Cold Brew - Espresso - Americano - Cappuccino - Latte - Flat White - Macchiato - Mocha - Affogato - Cortado, Irish Coffee, Cold Brew, Nitro Cold Brew - Espresso - Americano - Cappuccino - Latte - Flat White - Macchiato - Mocha - Affogato - Cortado, Irish Coffee, Cold Brew, Nitro Cold Brew - </textPath></text>
+    </svg>
+
+    <div class="footer-art" aria-hidden="true">
+      <div class="footer-art__item footer-art__splash footer-art__splash--left">
+        <picture class="footer-art__media">
+        <source type="image/avif" srcset="assets/images/shared/splash-247.avif 247w, assets/images/shared/splash-396.avif 396w" sizes="(max-width: 720px) 124px, 17.2vw">
+        <img src="assets/images/shared/splash-247.webp" srcset="assets/images/shared/splash-247.webp 247w, assets/images/shared/splash-396.webp 396w" sizes="(max-width: 720px) 124px, 17.2vw" width="247" height="323" alt="" loading="lazy" decoding="async">
+      </picture>
+      </div>
+      <div class="footer-art__item footer-art__splash footer-art__splash--right">
+        <picture class="footer-art__media">
+        <source type="image/avif" srcset="assets/images/shared/splash-247.avif 247w, assets/images/shared/splash-396.avif 396w" sizes="(max-width: 720px) 124px, 17.2vw">
+        <img src="assets/images/shared/splash-247.webp" srcset="assets/images/shared/splash-247.webp 247w, assets/images/shared/splash-396.webp 396w" sizes="(max-width: 720px) 124px, 17.2vw" width="247" height="323" alt="" loading="lazy" decoding="async">
+      </picture>
+      </div>
+      <div class="footer-art__item footer-art__cup">
+        <picture class="footer-art__media">
+        <source type="image/avif" srcset="assets/images/shared/cup-mc-304.avif 304w, assets/images/shared/cup-mc-608.avif 608w" sizes="(max-width: 720px) 152px, 21.2vw">
+        <img src="assets/images/shared/cup-mc-304.webp" srcset="assets/images/shared/cup-mc-304.webp 304w, assets/images/shared/cup-mc-608.webp 608w" sizes="(max-width: 720px) 152px, 21.2vw" width="304" height="414" alt="" loading="lazy" decoding="async">
+      </picture>
+      </div>
+    </div>
+
+    <div class="site-footer__inner">
+      <div class="site-footer__main container">
+        <nav class="footer-nav" aria-label="Footer">
+          <ul class="footer-nav__list" role="list">
+            <li><a class="footer-nav__link" href="#about">About</a></li>
+            <li><a class="footer-nav__link" href="#menu">Menu</a></li>
+            <li><a class="footer-nav__link" href="#branch">Branch</a></li>
+            <li><a class="footer-nav__link" href="#blog">Blog</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav footer-nav--social" aria-label="Social media">
+          <ul class="footer-nav__list" role="list">
+            <li><a class="footer-nav__link" href="#" data-todo="facebook-url">Facebook</a></li>
+            <li><a class="footer-nav__link" href="#" data-todo="instagram-url">Instagram</a></li>
+            <li><a class="footer-nav__link" href="#" data-todo="x-url">X (Twitter)</a></li>
+            <li><a class="footer-nav__link" href="#" data-todo="tiktok-url">TikTok</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="site-footer__legal container">
+        <p>&copy; 2026 Coffee Shop. All rights reserved.</p>
+        <ul role="list">
+          <li><a href="#" data-todo="privacy-url">Privacy Policy</a></li>
+          <li><a href="#" data-todo="terms-url">Terms &amp; Conditions</a></li>
+          <li><a href="#" data-todo="cookie-url">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__wordmark container" aria-hidden="true">
+        <svg viewBox="0 0 1280 365" width="1280" height="365" focusable="false"><path fill="currentColor" d="M99.666 365q-27.588 0-50.454-13.924-22.618-13.923-36.04-37.295Q0 290.161 0 261.318l.497-158.879q0-28.345 12.924-51.22 12.925-23.122 35.542-37.047Q71.83 0 99.666 0q28.333 0 50.454 13.675 22.37 13.676 35.542 37.047 13.422 23.123 13.421 51.717v23.372q0 1.989-1.988 1.989H139.93q-1.988 0-1.988-1.989v-23.372q0-16.908-10.936-29.09-10.936-12.184-27.34-12.184-18.144 0-27.837 12.432t-9.693 28.842v158.879q0 18.648 10.936 30.583 10.935 11.685 26.594 11.685 16.404 0 27.34-12.929 10.935-13.178 10.936-29.339v-23.62q0-1.99 1.988-1.99h57.662q1.989 0 1.989 1.99v23.62q0 28.593-13.422 52.214-13.67 23.372-36.039 37.544Q127.752 365 99.666 365"/><path fill="currentColor" d="M330.812 365q-27.092 0-49.958-13.924-22.617-13.923-36.536-37.047-13.67-23.371-13.669-51.219l.497-161.366q0-28.345 13.67-50.97 13.42-22.876 36.287-36.55Q303.969 0 330.812 0q27.837 0 49.957 13.675 22.37 13.675 35.79 36.798 13.67 22.875 13.67 50.971l.497 161.366q0 27.847-13.421 50.971-13.67 23.372-36.288 37.295T330.812 365m0-61.414q15.41 0 26.842-12.431 11.433-12.68 11.433-28.345l-.497-161.366q0-16.907-10.687-28.593t-27.091-11.686q-15.659 0-26.843 11.437-11.185 11.438-11.185 28.842V262.81q0 16.659 11.185 28.842 11.184 11.934 26.843 11.934"/><path fill="currentColor" d="M528.901 360.027h-57.165q-2.486 0-2.486-2.486l.995-349.833q0-1.99 1.988-1.99h163.045q2.485 0 2.485 1.99v57.435q0 1.99-1.988 1.99H531.386v79.066h104.389q1.988 0 1.988 2.486l.497 57.684q0 1.989-2.485 1.989H531.386v149.183q0 2.486-2.485 2.486"/><path fill="currentColor" d="M743.146 360.027h-57.165q-2.486 0-2.486-2.486l.994-349.833q0-1.99 1.989-1.99h163.044q2.486 0 2.486 1.99v57.435q0 1.99-1.989 1.99H745.631v79.066h104.388q1.989 0 1.989 2.486l.497 57.684q0 1.989-2.486 1.989H745.631v149.183q0 2.486-2.485 2.486"/><path fill="currentColor" d="M1064.26 360.027H899.728q-1.988 0-1.988-2.486l.497-349.833q0-1.99 1.988-1.99h163.545c1.32 0 1.99.83 1.99 2.487v56.938c0 1.326-.67 1.99-1.99 1.99H959.379v79.563h104.391c1.32 0 1.99.663 1.99 1.989l.49 57.684c0 1.326-.66 1.989-1.99 1.989H959.379v89.013h104.881c1.33 0 1.99.828 1.99 2.486v58.181c0 1.326-.66 1.989-1.99 1.989"/><path fill="currentColor" d="M1278.01 360.027h-164.53c-1.33 0-1.99-.829-1.99-2.486l.49-349.833c0-1.326.67-1.99 1.99-1.99h163.54c1.33 0 1.99.83 1.99 2.487v56.938c0 1.326-.66 1.99-1.99 1.99h-104.38v79.563h104.38c1.33 0 1.99.663 1.99 1.989l.5 57.684c0 1.326-.66 1.989-1.99 1.989h-104.88v89.013h104.88c1.33 0 1.99.828 1.99 2.486v58.181c0 1.326-.66 1.989-1.99 1.989"/></svg>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

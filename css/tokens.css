@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Design tokens — Coffee landing page
+   Source of truth: Figma "Coffee-pages" › Home (50:369), 1440px desktop.
+   Every value below is taken from the Figma file. See DESIGN-SYSTEM.md.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour: palette ---------- */
+  --color-espresso: #49291c; /* dark section bg · primary text on light */
+  --color-roast:    #381a0e; /* feature cards on dark · ribbon band */
+  --color-cream:    #fee8b4; /* text on dark */
+  --color-gold:     #f9bd03; /* buttons · quote marks */
+  --color-latte:    #79584a; /* collapsed FAQ question */
+  --color-foam:     #f8f5f1; /* card bg on light */
+  --color-line:     #e4dfdd; /* card border · dividers */
+  --color-white:    #ffffff; /* light section bg */
+
+  /* ---------- Colour: semantic ---------- */
+  --color-bg-light:      var(--color-white);
+  --color-bg-dark:       var(--color-espresso);
+  --color-surface:       var(--color-foam);
+  --color-surface-dark:  var(--color-roast);
+  --color-text:          var(--color-espresso);
+  --color-text-muted:    var(--color-latte);
+  --color-text-inverse:  var(--color-cream);
+  --color-accent:        var(--color-gold);
+  --color-on-accent:     var(--color-espresso);
+  --color-border:        var(--color-line);
+
+  /* ---------- Opacity (secondary text uses opacity, not new colours) ---------- */
+  --opacity-90: 0.9; /* testimonial role (tray) */
+  --opacity-80: 0.8; /* header nav · body copy */
+  --opacity-70: 0.7; /* meta: address, hours, blog category/date */
+  --opacity-60: 0.6; /* footer legal row */
+
+  /* ---------- Typography: families ---------- */
+  --font-display: 'Boldonse', 'Arial Black', sans-serif;          /* hero + section titles */
+  --font-heading: 'Bayon', 'Arial Narrow', sans-serif;            /* UI, cards, nav, buttons */
+  --font-body:    'Cabin Condensed', 'Arial Narrow', sans-serif;  /* paragraph copy */
+  --font-weight-regular: 400; /* all three families are used at Regular only */
+
+  /* ---------- Typography: size / line-height pairs ---------- */
+  --text-display-size: 80px; --text-display-lh: 120px; /* hero title */
+  --text-h2-size:      48px; --text-h2-lh:      86px;  /* section titles, about statement */
+  --text-h3-size:      28px; --text-h3-lh:      36px;  /* card titles, prices, FAQ q, quote, footer links */
+  --text-logo-size:    28px; --text-logo-lh:    28px;  /* wordmark */
+  --text-name-size:    20px; --text-name-lh:    28px;  /* testimonial author */
+  --text-ui-size:      18px; --text-ui-lh:      24px;  /* nav, primary button */
+  --text-body-size:    18px; --text-body-lh:    24px;  /* paragraph copy */
+  --text-ui-sm-size:   16px; --text-ui-sm-lh:   24px;  /* small button, legal links */
+  --text-meta-size:    16px; --text-meta-lh:    20px;  /* address, hours, blog meta, roles */
+  --letter-spacing:    0;
+
+  /* ---------- Spacing scale (px values found in Figma) ---------- */
+  --space-4:   4px;
+  --space-6:   6px;
+  --space-8:   8px;
+  --space-12:  12px;
+  --space-16:  16px;
+  --space-20:  20px;
+  --space-24:  24px;
+  --space-32:  32px;
+  --space-48:  48px;
+  --space-80:  80px;
+  --space-96:  96px;
+  --space-120: 120px;
+
+  /* ---------- Layout ---------- */
+  --page-width:       1440px;            /* Figma frame */
+  --container-width:  1280px;            /* content width */
+  --gutter:           var(--space-80);   /* page side margin at 1440 */
+  --header-height:    96px;
+  --header-pad-x:     var(--space-120);
+  --header-pad-y:     var(--space-24);
+  --section-pad-y:    var(--space-96);   /* top to title, last content to bottom */
+  --section-title-gap: var(--space-48);  /* title block → content (content starts at 316px) */
+  --grid-gap:         var(--space-24);   /* menu / branch / blog / testimonial cards */
+  --stack-gap:        var(--space-16);   /* FAQ items, feature-card inner gap */
+  --faq-width:        820px;
+  --feature-card-width: 380px;
+
+  /* ---------- Shape ---------- */
+  --radius-sm:   8px;    /* FAQ item */
+  --radius-md:   16px;   /* cards, card images, photos */
+  --radius-pill: 100px;  /* buttons, inline image pills */
+  --border-width: 1px;
+  --border:      var(--border-width) solid var(--color-border);
+
+  /* ---------- Components ---------- */
+  --btn-pad-y:    var(--space-12); --btn-pad-x:    var(--space-32); /* primary: Reservation, Explore menu */
+  --btn-sm-pad-y: var(--space-6);  --btn-sm-pad-x: var(--space-20); /* small: Get directions */
+  --nav-item-pad-y: var(--space-12); --nav-item-pad-x: var(--space-24);
+  --card-pad:     var(--space-24);   /* FAQ item padding */
+  --card-pad-lg:  var(--space-32);   /* feature card padding */
+  --icon-size:    36px;              /* FAQ arrow */
+  --logo-mark-size: 48px;
+
+  /* ---------- Composition unit ----------
+     Art-directed compositions (hero, footer) are laid out in Figma's 1440 frame
+     units. 1u = 1 Figma px at 1440; scales with the section width (container
+     units), capped at 1920px, floored at 0.5px for small screens. */
+  --u: max(0.5px, min(100cqw, 1920px) / 1440);
+
+  /* ---------- Motion (not in Figma — established with the approved loader) ---------- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast:    0.3s;  /* hover / micro-interactions */
+  --dur-enter:   1.1s;  /* entrance reveals */
+
+  /* ---------- Layers ---------- */
+  --z-header: 100;
+  --z-menu:   200;
+  --z-loader: 1000;
+}
+
+/* Smaller page gutter on mobile (PROPOSED — no mobile design in Figma) */
+@media (max-width: 767px) {
+  :root { --gutter: var(--space-24); }
+}
+
+/* ---------- Breakpoints (PROPOSED — not in Figma, pending approval) ----------
+   Custom properties can't be used inside @media, so these are documented here
+   and written literally in media queries:
+     desktop   ≥ 1440px  (design reference)
+     laptop    1024–1439px
+     tablet    768–1023px
+     mobile    < 768px
+   -------------------------------------------------------------------------- */

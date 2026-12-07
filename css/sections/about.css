@@ -1,0 +1,136 @@
+/* ==========================================================================
+   About — Figma "About brand" 50:403 (1440 × 1274, white)
+   Statement: Boldonse 48/86, five centred lines (Figma breaks them by hand),
+   two inline image pills. CUP render 670 × 580 below.
+   Sizes scale with --u like the hero so the hand-set lines never re-wrap.
+   Vertical rhythm: 120 top · 430 statement · 48 · 580 cup · 96 bottom = 1274.
+   Motion: js/sections/about.js (GSAP).
+   ========================================================================== */
+
+.about {
+  container-type: inline-size;
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  padding-block: calc(120 * var(--u)) calc(96 * var(--u));
+}
+
+.about__statement {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+  font-size: calc(48 * var(--u));   /* --text-h2-size at 1440 */
+  line-height: calc(86 * var(--u)); /* --text-h2-lh at 1440 */
+  text-align: center;
+  text-transform: uppercase;
+}
+.about__line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Inline image pills — 180 × 86, fully rounded, sitting on the line box.
+   Figma gaps: 15 before the bean pill, 16 either side of the cups pill.
+   The real word spaces stay in the text (for screen readers), so the margin
+   is the Figma gap minus Boldonse's space advance (0.26em = 12.48 at 48). */
+.about__pill {
+  display: inline-block;
+  position: relative;
+  width: calc(180 * var(--u));
+  height: calc(86 * var(--u));
+  vertical-align: top;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.about__pill picture,
+.about__pill img {
+  display: block;
+  height: 100%;
+}
+.about__pill--bean {
+  margin-left: calc(15 * var(--u) - 0.26em);
+  background: var(--color-espresso);
+}
+/* 50:410: bean image 69.6% wide, offset 15.35% inside the espresso pill */
+.about__pill--bean picture {
+  position: absolute;
+  left: 15.35%;
+  width: 69.6%;
+}
+.about__pill--bean img { width: 100%; }
+.about__pill--cups {
+  margin-inline: calc(16 * var(--u) - 0.26em);
+}
+.about__pill--cups picture,
+.about__pill--cups img { width: 100%; }
+
+/* CUP render — 50:415: 670 × 580, centred, 48 below the statement */
+.about__cup {
+  width: calc(670 * var(--u));
+  aspect-ratio: 670 / 580;
+  margin: calc(48 * var(--u)) auto 0;
+}
+.about__cup-media,
+.about__cup-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Words are wrapped in spans by js/sections/about.js for the reveal */
+.about__word { display: inline-block; }
+
+/* Small screens (PROPOSED — no mobile design): the hand-set lines can't fit,
+   so the statement flows and wraps; pills keep their proportion. */
+@media (max-width: 767px) {
+  .about {
+    padding-block: var(--space-80) var(--space-48);
+  }
+  .about__statement {
+    width: min(100% - 2 * var(--gutter), 560px);
+    margin-inline: auto;
+    font-size: 28px;
+    line-height: 50px; /* 86/48 ratio */
+  }
+  .about__line {
+    display: inline;
+    white-space: normal;
+  }
+  .about__pill {
+    width: 105px;
+    height: 50px;
+  }
+  .about__pill--bean { margin-left: calc(9px - 0.26em); }
+  .about__pill--cups { margin-inline: calc(9px - 0.26em); }
+  .about__cup {
+    width: min(100% - 2 * var(--gutter), 420px);
+    margin-top: var(--space-32);
+  }
+}
+
+/* Line masks for the word rise (desktop lines only; on small screens the
+   lines are inline and the words simply rise and fade) */
+@media (min-width: 768px) {
+  .about__line { overflow: hidden; }
+}
+
+/* ---------- Motion-only layers (created by js/sections/about.js) ----------
+   Beans around the CUP render, placed in its 670 × 580 box in percentages so
+   they track the cup at every size. Three depth planes, as in the hero. */
+.about__cup { position: relative; }
+.about__bean {
+  position: absolute;
+  left: calc(var(--x) / 670 * 100%);
+  top: calc(var(--y) / 580 * 100%);
+  width: calc(var(--s) / 670 * 100%);
+  aspect-ratio: 544 / 563;
+  pointer-events: none;
+}
+.about__bean-inner,
+.about__bean picture,
+.about__bean img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.about__bean img { rotate: var(--r); }
+.about__bean[data-depth="1"] { z-index: -1; filter: blur(1.5px) brightness(0.92); }
+.about__bean[data-depth="3"] { z-index: 2; filter: blur(2.5px) drop-shadow(0 14px 18px rgb(40 20 10 / 0.25)); }

@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Why choose us — Figma 50:451 (1440 × 1260, espresso)
+   Title in flow (96 top). The cup, four feature cards and two splashes are
+   placed on the 1440 frame in composition units (--u), like the hero.
+   Layer order follows Figma: cup → title → cards → splashes.
+
+   Art pieces have three layers so motions never fight over `transform`:
+     .why__art   — Figma position · scroll motion (js/sections/why.js)
+     .why__media — entrance / idle float
+     img         — static orientation (splashes reuse the portrait shared
+                   splash, turned back to landscape and flipped as in Figma)
+   ========================================================================== */
+
+.why {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+.why__stage {
+  position: relative;
+  height: calc(1260 * var(--u));
+  padding-top: var(--section-pad-y);
+}
+.why__title {
+  position: relative;
+  z-index: 1;
+}
+
+.why__art {
+  position: absolute;
+  pointer-events: none;
+}
+.why__media,
+.why__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cup — 50:452: 432 × 600 at x 504, y 450 (same crop as the hero centre cup) */
+.why__cup {
+  left: calc(50% + (504 - 720) * var(--u));
+  top: calc(450 * var(--u));
+  width: calc(432 * var(--u));
+  height: calc(600 * var(--u));
+}
+
+/* Splashes — 50:466 / 50:467: 392 × 300 landscape boxes.
+   The stored splash is the same crop turned 90° clockwise (portrait), so the
+   img is sized portrait, centred in the box and turned back. */
+.why__splash {
+  z-index: 2;
+  width: calc(392 * var(--u));
+  height: calc(300 * var(--u));
+}
+.why__splash--top    { right: calc(50% - (1360 - 720) * var(--u)); top: 0; }      /* right 80 */
+.why__splash--bottom { left: calc(50% + (80 - 720) * var(--u)); bottom: -1px; }  /* left 80, bottom -1 */
+.why__splash .why__media { position: relative; }
+.why__splash .why__media img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(300 * var(--u));
+  height: calc(392 * var(--u));
+  margin: calc(-196 * var(--u)) 0 0 calc(-150 * var(--u));
+}
+.why__splash--top    img { transform: scaleY(-1) rotate(-90deg); }  /* Figma: flipped vertically */
+.why__splash--bottom img { transform: scaleX(-1) rotate(-90deg); }  /* Figma: rotate 180 + flip */
+.why__splash--top    .why__media { transform-origin: 100% 0; }
+.why__splash--bottom .why__media { transform-origin: 0 100%; }
+
+/* Feature cards — roast, r16, padding 32, gap 16, 380 wide */
+.why__cards { display: contents; }
+.why-card {
+  position: absolute;
+  z-index: 1;
+  width: calc(380 * var(--u)); /* --feature-card-width at 1440 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+  padding: var(--card-pad-lg);
+  background: var(--color-surface-dark);
+  border-radius: var(--radius-md);
+}
+.why-card__title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-lh);
+  text-transform: uppercase;
+}
+.why-card__text {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  opacity: var(--opacity-80);
+}
+/* Figma positions (x, y) */
+.why-card--beans    { left: calc(50% + (80  - 720) * var(--u)); top: calc(356 * var(--u)); }
+.why-card--baristas { left: calc(50% + (940 - 720) * var(--u)); top: calc(406 * var(--u)); }
+.why-card--fresh    { left: calc(50% + (120 - 720) * var(--u)); top: calc(836 * var(--u)); }
+.why-card--cozy     { left: calc(50% + (980 - 720) * var(--u)); top: calc(895 * var(--u)); }
+
+/* Below 1200px (PROPOSED — no tablet/mobile design): the cards no longer fit
+   beside the cup, so the section flows: title → cup → 2-column card grid
+   (1 column on phones). Splashes stay in the corners. */
+@media (max-width: 1199px) {
+  .why__stage {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding-bottom: var(--section-pad-y);
+  }
+  .why__title { order: 1; }
+  .why__splash { z-index: 0; } /* behind the cards once they stack */
+  .why__cup {
+    order: 2;
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: var(--section-title-gap) auto 0;
+  }
+  .why__cards {
+    order: 3;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    width: min(100% - 2 * var(--gutter), 800px);
+    margin: var(--section-title-gap) auto 0;
+  }
+  .why-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+  }
+}
+@media (max-width: 639px) {
+  .why__stage { padding-block: var(--space-80); }
+  .why__cards { grid-template-columns: minmax(0, 1fr); }
+  .why-card { padding: var(--card-pad); }
+}

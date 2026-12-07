@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Page loader — coffee bean split reveal
+   Figma: "Header (Drawer/splash layer)" 50:623 → "Header (Animation concept)" 50:658
+   Two bean-half images (746×900 each, right half at x=694 → 52px overlap at
+   the seam) form one bean; they part to reveal the page.
+   Shown only when JS runs and motion is allowed (html.is-loading, set inline in <head>).
+   ========================================================================== */
+
+.loader { display: none; }
+
+html.is-loading {
+  overflow: hidden;
+  scrollbar-gutter: stable; /* no layout shift when the scrollbar returns */
+}
+
+html.is-loading .loader {
+  /* Bean-half height. Figma: 900 tall at a 1440×900 viewport.
+     cover the viewport (max of 100% height / 1440:900 width ratio), but on
+     narrow portrait screens cap it so the bean is ~80% of the width
+     (bean ≈ 490px wide in the 1440 frame → 0.8 × 900/490 = 1.4694). */
+  --loader-h: min(max(100dvh, 100vw * 0.625), 100vw * 1.4694);
+  --loader-w: calc(var(--loader-h) * 746 / 900);   /* half image width */
+  --loader-seam: calc(var(--loader-h) * 26 / 900); /* each half crosses centre by 26px */
+
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  overflow: hidden;
+  background: var(--color-espresso);
+  pointer-events: auto;
+  /* Failsafe: if loader.js never runs, get out of the way. Cancelled by JS. */
+  animation: loader-failsafe 0.4s ease 6s forwards;
+}
+
+.loader__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0; /* revealed by JS */
+  will-change: transform, opacity;
+}
+
+.loader__panel--left {
+  left: 0;
+  right: calc(50% - var(--loader-seam));
+  justify-content: flex-end;
+  transform-origin: calc(100% - var(--loader-seam)) 50%; /* = screen centre */
+}
+
+.loader__panel--right {
+  left: calc(50% - var(--loader-seam));
+  right: 0;
+  justify-content: flex-start;
+  transform-origin: var(--loader-seam) 50%; /* = screen centre */
+}
+
+/* Solid espresso beyond the image, so the panel covers its whole half. */
+.loader__fill {
+  flex: 1 1 auto;
+  align-self: stretch;
+  background: var(--color-espresso);
+}
+
+.loader__half {
+  position: relative;
+  flex: none;
+  display: block;
+  width: var(--loader-w);
+  height: var(--loader-h);
+  max-width: none; /* may overflow its panel on narrow screens (bean stays centred) */
+}
+
+.loader__half img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Extend the background above/below the image when it is shorter than the viewport. */
+.loader__half::before,
+.loader__half::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: var(--color-espresso);
+}
+.loader__half::before { bottom: 100%; }
+.loader__half::after  { top: 100%; }
+
+@keyframes loader-failsafe {
+  to { opacity: 0; visibility: hidden; }
+}

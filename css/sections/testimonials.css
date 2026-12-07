@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Testimonials — Figma 50:516 (1440 × 856, white) — V1 "wooden tray"
+   Title in flow (96 top). Splashes, tray and quote are placed on the 1440
+   frame in composition units (--u), like the hero. Layer order follows
+   Figma: splashes → title → tray → quote.
+   Quote block (50:521): 550 wide at (180, 51) on the tray, column, gap 48:
+   gold quote mark 56 × 44 → quote Bayon 28/36 → name 20/28 + role 16/20 (90%).
+   Text sizes scale with --u so the quote always fits the tray.
+   The title stays at its fixed 48/86 size, so the tray is anchored 48px
+   below it (316 at 1440, as in Figma) and the rest of the frame scales.
+   Art layers: .testi__art = position + scroll · .testi__media = entrance ·
+   img = static flip. Motion: js/sections/testimonials.js
+   ========================================================================== */
+
+.testi {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-light);
+  color: var(--color-text);
+}
+
+.testi__stage {
+  position: relative;
+  --tray-top: calc(var(--section-pad-y) + 2 * var(--text-h2-lh) + var(--section-title-gap)); /* 316 */
+  height: calc(var(--tray-top) + (856 - 316) * var(--u));
+  padding-top: var(--section-pad-y);
+}
+.testi__title { position: relative; z-index: 1; }
+
+.testi__art {
+  position: absolute;
+  pointer-events: none;
+}
+.testi__media,
+.testi__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Splashes 50:518 / 50:517: 319 × 418 portrait at x 80 / 1041, y 306 —
+   the stored shared splash as-is on the right, mirrored on the left */
+.testi__splash {
+  top: calc(var(--tray-top) - 10 * var(--u)); /* y 306 */
+  width: calc(319 * var(--u));
+  height: calc(418 * var(--u));
+}
+.testi__splash--left  { left: calc(50% + (80   - 720) * var(--u)); }
+.testi__splash--right { left: calc(50% + (1041 - 720) * var(--u)); }
+.testi__splash--left  .testi__media { transform-origin: 100% 50%; }
+.testi__splash--right .testi__media { transform-origin: 0 50%; }
+.testi__splash--left img { transform: scaleX(-1); }
+
+/* Tray 50:520: 910 × 498 at x 265, y 316 */
+.testi__board {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + (265 - 720) * var(--u));
+  top: var(--tray-top);
+  width: calc(910 * var(--u));
+  height: calc(498 * var(--u));
+}
+.testi__tray {
+  position: absolute;
+  inset: 0;
+}
+.testi__tray img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.testi__quote {
+  position: absolute;
+  left: calc(180 * var(--u));
+  top: calc(51 * var(--u));
+  width: calc(550 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(48 * var(--u));
+  margin: 0;
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+.testi__mark {
+  width: calc(56 * var(--u));
+  height: calc(44 * var(--u));
+}
+.testi__mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(180deg); /* Figma: the stored mark turned 180° → opening quote */
+}
+.testi__text {
+  font-size: calc(28 * var(--u));   /* --text-h3-size at 1440 */
+  line-height: calc(36 * var(--u)); /* --text-h3-lh at 1440 */
+}
+.testi__author {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  font-style: normal;
+}
+.testi__name {
+  font-size: calc(20 * var(--u));   /* --text-name-size at 1440 */
+  line-height: calc(28 * var(--u));
+}
+.testi__role {
+  font-size: calc(16 * var(--u));   /* --text-meta-size at 1440 */
+  line-height: calc(20 * var(--u));
+  opacity: var(--opacity-90);
+}
+
+.testi__word { display: inline-block; }
+
+/* Small screens (PROPOSED — no mobile design): the tray can't hold the
+   quote at a readable size, so it becomes a wood board sized by its text
+   (tray photo cropped to cover); splashes peek in from the edges. */
+@media (max-width: 767px) {
+  .testi__stage {
+    height: auto;
+    padding-block: var(--space-80);
+  }
+  .testi__board {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(100% - 2 * var(--gutter));
+    height: auto;
+    margin: var(--section-title-gap) auto 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  /* cover + zoom so only the wood shows (frame edge and shadow cropped off) */
+  .testi__tray img { object-fit: cover; transform: scale(1.3); }
+  .testi__quote {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    gap: var(--space-24);
+    padding: var(--space-48) var(--space-32);
+  }
+  .testi__mark { width: 40px; height: 32px; }
+  .testi__text { font-size: 20px; line-height: 26px; }
+  .testi__name { font-size: var(--text-name-size); line-height: var(--text-name-lh); }
+  .testi__role { font-size: var(--text-meta-size); line-height: var(--text-meta-lh); }
+  .testi__splash { top: calc(var(--tray-top) + 80px); }
+}

@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Branch — Figma 50:481 (1440 × 1000, white)
+   96 top · title 172 · 48 · cards 588 · 96 bottom
+   Two cards 628 × 588 (foam, 1px line border, r16): photo 596 × 392 (r16)
+   inset 16 from the outer edge; body 564 wide, 32 below the photo:
+   name (Bayon 28/36) + small button, then address | divider | hours
+   (Bayon 16/20 at 70%).
+   Photo layers: .branch-card__media = clip reveal · picture = scroll
+   parallax · img = hover zoom (js/sections/branch.js + CSS below).
+   ========================================================================== */
+
+.branch {
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  padding-block: var(--section-pad-y);
+}
+
+.branch__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-top: var(--section-title-gap);
+}
+
+.branch-card {
+  display: flex;
+  flex-direction: column;
+  /* 16 / 32 from the outer edge, inside the 1px border */
+  padding: calc(var(--space-16) - var(--border-width)) calc(var(--space-16) - var(--border-width)) calc(var(--space-32) - var(--border-width));
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.branch-card__media {
+  aspect-ratio: 596 / 392;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.branch-card__media picture,
+.branch-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.branch-card__media img {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+/* PROPOSED hover (no hover state in Figma): slow photo zoom */
+@media (hover: hover) {
+  .branch-card:hover .branch-card__media img { transform: scale(1.06); }
+}
+
+.branch-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  margin-top: var(--space-32);
+  padding-inline: var(--space-16);
+}
+.branch-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+.branch-card__name {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-lh);
+  text-transform: uppercase;
+}
+.branch-card__head .btn { flex-shrink: 0; }
+
+/* Address | divider (left half) · hours (right) */
+.branch-card__info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-meta-size);
+  line-height: var(--text-meta-lh);
+  text-transform: uppercase;
+}
+.branch-card__address,
+.branch-card__hours {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.branch-card__address > *,
+.branch-card__hours > * { opacity: var(--opacity-70); }
+.branch-card__address {
+  position: relative;
+  font-style: normal; /* <address> is italic by default */
+  min-height: var(--space-48);
+  justify-content: center;
+}
+.branch-card__divider {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--border-width);
+  height: var(--space-48);
+  background: var(--color-border);
+  transform-origin: 50% 0;
+}
+.branch-card__hours { justify-self: end; }
+
+/* Responsive (PROPOSED — no tablet/mobile design) */
+@media (max-width: 1023px) {
+  .branch__grid { grid-template-columns: minmax(0, 1fr); max-width: 628px; margin-inline: auto; }
+}
+@media (max-width: 479px) {
+  .branch { padding-block: var(--space-80); }
+  .branch-card__head { flex-direction: column; align-items: flex-start; }
+  .branch-card__info { grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+  .branch-card__divider { display: none; }
+  .branch-card__hours { justify-self: start; }
+}

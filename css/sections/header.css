@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Site header — Figma "Header" 50:377 (1440 × 96, padding 24 / 120)
+   Sits over the hero. Desktop nav ≥ 1024px; below that a menu button
+   opens a full-screen menu (PROPOSED — no mobile design in Figma).
+   ========================================================================== */
+
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  container-type: inline-size;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: var(--header-pad-y) max(var(--space-24), 120 * var(--u));
+}
+
+.site-header .logo {
+  position: relative;
+  z-index: calc(var(--z-menu) + 1); /* stays visible over the open mobile menu */
+}
+
+/* Nav — Figma 50:389: whole group at 80% opacity */
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  opacity: var(--opacity-80);
+}
+.site-nav__link {
+  display: block;
+  padding: var(--nav-item-pad-y) var(--nav-item-pad-x);
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-lh);
+  text-transform: uppercase;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.site-nav__list:hover .site-nav__link { opacity: 0.6; }
+.site-nav__list:hover .site-nav__link:hover { opacity: 1; }
+
+/* ---------- Menu button (mobile/tablet only) ---------- */
+.menu-toggle {
+  display: none;
+  position: relative;
+  z-index: calc(var(--z-menu) + 1);
+  width: var(--logo-mark-size);
+  height: var(--logo-mark-size);
+  color: var(--color-text-inverse);
+}
+.menu-toggle__bar {
+  position: absolute;
+  left: var(--space-12);
+  right: var(--space-12);
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.menu-toggle__bar--top { top: calc(50% - var(--space-6)); }
+.menu-toggle__bar--bottom { top: calc(50% + var(--space-4)); }
+.menu-toggle[aria-expanded='true'] .menu-toggle__bar--top { transform: translateY(5px) rotate(45deg); }
+.menu-toggle[aria-expanded='true'] .menu-toggle__bar--bottom { transform: translateY(-5px) rotate(-45deg); }
+
+/* ---------- Mobile menu panel ---------- */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-48);
+  padding: var(--header-height) var(--space-24) var(--space-48);
+  background: var(--color-espresso);
+  color: var(--color-text-inverse);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+}
+.mobile-menu.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--dur-fast) var(--ease-out), visibility 0s;
+}
+.mobile-menu__link {
+  display: block;
+  padding: var(--nav-item-pad-y) 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-lh);
+  text-transform: uppercase;
+}
+.mobile-menu .btn { align-self: flex-start; }
+
+html.menu-open { overflow: hidden; }
+
+@media (max-width: 1023px) {
+  .site-nav,
+  .site-header__cta { display: none; }
+  .menu-toggle { display: block; }
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu { display: none; }
+}

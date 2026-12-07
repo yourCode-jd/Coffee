@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Menu — Figma "Menu" 50:416 (1440 × 1512, white)
+   96 top · title 172 · 48 · grid 1004 (2 × 490 + 24) · 48 · button 48 · 96 bottom
+   Cards: foam, 1px line border, r16, 410.67 × 490 at 1440. Each product
+   image is its own box (pre-composited, see optimize-images.mjs PLACED),
+   centred at the card top; name + price row at y 422, 23px side inset.
+   Card internals scale with the card (container units) so proportions hold
+   at every grid width.
+   Motion: js/sections/menu.js (GSAP).
+   ========================================================================== */
+
+.menu {
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  padding-block: var(--section-pad-y);
+}
+
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-top: var(--section-title-gap);
+}
+
+/* --c: 1 Figma px of the card at 1440 (card is 410.67 wide) */
+.menu-card {
+  container-type: inline-size;
+}
+.menu-card__inner {
+  --c: calc(100cqw / 410.667);
+  position: relative;
+  aspect-ratio: 410.667 / 490;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Product image box — width/height per card from Figma (inline --w / --h) */
+.menu-card__media {
+  position: absolute;
+  top: -1px; /* Figma: box starts on the border edge */
+  left: 50%;
+  width: calc(var(--w) * var(--c));
+  height: calc(var(--h) * var(--c));
+  margin-left: calc(var(--w) * var(--c) / -2);
+}
+.menu-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s var(--ease-out);
+}
+/* PROPOSED hover (no hover state in Figma): the drink lifts slightly */
+@media (hover: hover) {
+  .menu-card:hover .menu-card__media img { transform: translateY(-8px) scale(1.03); }
+}
+
+.menu-card__body {
+  position: absolute;
+  top: calc(421 * var(--c)); /* 422 from the outer edge, inside the 1px border */
+  left: calc(23 * var(--c));
+  right: calc(23 * var(--c));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-lh);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.menu-card__name { font: inherit; }
+
+.menu__action {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-title-gap);
+}
+
+/* Responsive (PROPOSED — no tablet/mobile design): fewer columns once
+   names would no longer fit on one line */
+@media (max-width: 1199px) {
+  .menu__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .menu { padding-block: var(--space-80); }
+  .menu__grid { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; }
+}

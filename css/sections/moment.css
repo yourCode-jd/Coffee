@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Coffee moment — Figma 50:468 (1440 × 1638, white)
+   Title in flow (96 top). Six 340 × 410 photos (r16) and the "COFFEE!"
+   group (two splashes, beans wordmark, small cup) are placed on the 1440
+   frame in composition units (--u). The group sits above the photos.
+   Motion: js/sections/moment.js — photos start stacked as in the
+   "Coffee moment (Expand)" concept (50:693) and fan out to this layout.
+
+   Art pieces: .moment__photo / .moment__piece = Figma position + scroll
+   motion; img = static flip / fit.
+   ========================================================================== */
+
+.moment {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-light);
+  color: var(--color-text);
+}
+
+.moment__stage {
+  position: relative;
+  /* The title keeps its fixed 48/86 size, so the collage is anchored 48px
+     below it (y 316 at 1440, as in Figma) and only the rest scales —
+     otherwise the photos ride up into the title on narrower screens. */
+  --content-top: calc(var(--section-pad-y) + 2 * var(--text-h2-lh) + var(--section-title-gap)); /* 316 */
+  height: calc(var(--content-top) + (1638 - 316) * var(--u));
+  padding-top: var(--section-pad-y);
+}
+
+/* ---------- Photos — 50:470–475 ---------- */
+.moment__photos { display: contents; }
+.moment__photo {
+  position: absolute;
+  width: calc(340 * var(--u));
+  height: calc(410 * var(--u));
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.moment__photo picture,
+.moment__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.moment__photo img { object-fit: cover; }
+
+/* Home positions; z-index = stacking in the Expand concept (4 on top) */
+.moment__photo--1 { left: calc(50% + (80   - 720) * var(--u)); top: calc(var(--content-top) + (462 - 316) * var(--u)); z-index: 1; }
+.moment__photo--2 { left: calc(50% + (550  - 720) * var(--u)); top: calc(var(--content-top) + (332 - 316) * var(--u)); z-index: 2; }
+.moment__photo--3 { left: calc(50% + (1020 - 720) * var(--u)); top: calc(var(--content-top) + (462 - 316) * var(--u)); z-index: 3; }
+.moment__photo--4 { left: calc(50% + (80   - 720) * var(--u)); top: calc(var(--content-top) + (1002 - 316) * var(--u)); z-index: 6; }
+.moment__photo--5 { left: calc(50% + (550  - 720) * var(--u)); top: calc(var(--content-top) + (1132 - 316) * var(--u)); z-index: 5; }
+.moment__photo--6 { left: calc(50% + (1010 - 720) * var(--u)); top: calc(var(--content-top) + (1002 - 316) * var(--u)); z-index: 4; }
+
+/* ---------- "COFFEE!" group — 50:476: 668 × 308 at x 386, y 747 ---------- */
+.moment__mark {
+  position: absolute;
+  z-index: 7;
+  left: calc(50% + (386 - 720) * var(--u));
+  top: calc(var(--content-top) + (747 - 316) * var(--u));
+  width: calc(668 * var(--u));
+  height: calc(308 * var(--u));
+  pointer-events: none;
+}
+.moment__piece { position: absolute; }
+.moment__piece picture,
+.moment__piece img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Splashes 50:477 / 50:478: 192 × 250 portrait — the stored shared splash
+   as-is on the right, mirrored on the left */
+.moment__splash {
+  top: 0;
+  width: calc(192 * var(--u));
+  height: calc(250 * var(--u));
+}
+.moment__splash--left  { left: 0; transform-origin: 100% 60%; }
+.moment__splash--right { left: calc(668 * var(--u) - 192 * var(--u)); transform-origin: 0 60%; }
+.moment__splash--left img { transform: scaleX(-1); }
+/* Beans wordmark 50:479: 490 × 200 at (89, 108) in the group */
+.moment__word {
+  left: calc(89 * var(--u));
+  top: calc(108 * var(--u));
+  width: calc(490 * var(--u));
+  height: calc(200 * var(--u));
+}
+/* Cup 50:480: 66 × 90 at (301, 207) in the group */
+.moment__cup {
+  left: calc(301 * var(--u));
+  top: calc(207 * var(--u));
+  width: calc(66 * var(--u));
+  height: calc(90 * var(--u));
+}
+
+/* Small screens (PROPOSED — no mobile design): the collage can't fit, so
+   the section stacks: title → "COFFEE!" mark → 2-column photo grid. */
+@media (max-width: 767px) {
+  .moment__stage {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding-block: var(--space-80);
+  }
+  .moment__title  { order: 1; }
+  .moment__mark {
+    order: 2;
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: var(--space-32) auto;
+  }
+  .moment__photos {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+    width: calc(100% - 2 * var(--gutter));
+    margin-inline: auto;
+  }
+  .moment__photo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    aspect-ratio: 340 / 410;
+  }
+}

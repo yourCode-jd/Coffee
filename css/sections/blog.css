@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Blog — Figma 50:563 (1440 × 900, white)
+   96 top · title 172 · 48 · cards 488 · 96 bottom
+   Three cards 410.67 × 488 (foam, 1px line border, r16): photo 395 × 320
+   (r16) inset 8 from the outer edge; body 24 below, 24 from the sides:
+   category | 20px divider | date (Bayon 16/20, 70%, gap 16), then the
+   title (Bayon 28/36), gap 12.
+   Photo layers: .blog-card__media = clip reveal · picture = scroll
+   parallax · img = hover zoom. Motion: js/sections/blog.js
+   ========================================================================== */
+
+.blog {
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  padding-block: var(--section-pad-y);
+}
+
+.blog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-top: var(--section-title-gap);
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* 8 / 32 from the outer edge, inside the 1px border */
+  padding: calc(var(--space-8) - var(--border-width)) calc(var(--space-8) - var(--border-width)) calc(var(--space-32) - var(--border-width));
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.blog-card__media {
+  aspect-ratio: 395 / 320;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.blog-card__media picture,
+.blog-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.blog-card__media img {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+/* PROPOSED hover (no hover state in Figma): slow photo zoom */
+@media (hover: hover) {
+  .blog-card:hover .blog-card__media img { transform: scale(1.06); }
+}
+
+.blog-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+  padding-inline: var(--space-16); /* 8 + 16 = 24 from the outer edge */
+}
+.blog-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  font-family: var(--font-heading);
+  font-size: var(--text-meta-size);
+  line-height: var(--text-meta-lh);
+  text-transform: uppercase;
+}
+.blog-card__meta > :not(.blog-card__divider) { opacity: var(--opacity-70); }
+.blog-card__divider {
+  width: var(--border-width);
+  height: var(--space-20);
+  background: var(--color-border);
+  transform-origin: 50% 0;
+}
+.blog-card__title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-lh);
+  text-transform: uppercase;
+}
+
+/* Responsive (PROPOSED — no tablet/mobile design) */
+@media (max-width: 1023px) {
+  .blog__grid { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin-inline: auto; }
+}
+@media (max-width: 767px) {
+  .blog { padding-block: var(--space-80); }
+}

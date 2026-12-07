@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Hero — Figma "Header" 50:370 (1440 × 900, espresso, clips content)
+   Positions are Figma coordinates in composition units (--u); x is measured
+   from the centre line so the composition stays centred at any width.
+   Layer order follows Figma: side cups → ribbon → centre cup → title → splashes.
+
+   Each art piece has three layers so motions never fight over `transform`:
+     .hero__art   — Figma position · scroll motion (js/sections/hero.js)
+     .hero__media — entrance motion
+     img          — static flip for mirrored copies
+   ========================================================================== */
+
+.hero {
+  container-type: inline-size;
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+.hero__stage {
+  position: relative;
+  height: calc(900 * var(--u));
+  overflow: hidden;
+}
+
+/* Title — 50:400: Boldonse 80/120, centred, top 182 */
+.hero__title {
+  position: absolute;
+  top: calc(182 * var(--u));
+  left: 0;
+  right: 0;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+  font-size: calc(80 * var(--u));    /* --text-display-size at 1440 */
+  line-height: calc(120 * var(--u));  /* --text-display-lh at 1440 */
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero__line {
+  display: block;
+  overflow: hidden; /* mask for the line reveal */
+}
+.hero__line-inner {
+  display: block;
+  transform-origin: 0 100%;
+}
+
+/* Decorative layers */
+.hero__art {
+  position: absolute;
+  pointer-events: none;
+}
+.hero__media,
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Side cups — 50:371 / 50:372: 395 × 532 at x 158 / 887, y 542 */
+.hero__cup--left,
+.hero__cup--right {
+  top: calc(542 * var(--u));
+  width: calc(395 * var(--u));
+  height: calc(532 * var(--u));
+}
+.hero__cup--left  { left: calc(50% + (158 - 720) * var(--u)); }
+.hero__cup--right { left: calc(50% + (887 - 720) * var(--u)); }
+
+/* Centre cup — 50:376: 426 × 592 at x 572, y 478 (above the ribbon) */
+.hero__cup--center {
+  left: calc(50% + (572 - 720) * var(--u));
+  top: calc(478 * var(--u));
+  width: calc(426 * var(--u));
+  height: calc(592 * var(--u));
+  z-index: 1;
+}
+
+/* Splashes — 50:401 / 50:402: 247 × 323 at the frame edges, y 260 */
+.hero__splash {
+  top: calc(260 * var(--u));
+  width: calc(247 * var(--u));
+  height: calc(323 * var(--u));
+  z-index: 2;
+}
+.hero__splash--left  { left: 0; }
+.hero__splash--right { right: 0; }
+.hero__splash--left  .hero__media { transform-origin: 0 50%; }
+.hero__splash--right .hero__media { transform-origin: 100% 50%; }
+.hero__splash--right img { transform: scaleX(-1); } /* Figma: flipped + rotated copy */
+
+/* Small screens (PROPOSED): keep the splashes clear of the title */
+@media (max-width: 719px) {
+  .hero__splash { top: calc(430 * var(--u)); }
+}
+
+/* Ribbon — 50:373: drawn in the 1440 × 900 frame's coordinate space */
+.hero__ribbon {
+  left: calc(50% - 720 * var(--u));
+  top: 0;
+  width: calc(1440 * var(--u));
+  height: calc(900 * var(--u));
+}
+
+/* ---------- Motion-only layers (created by js/sections/hero.js) ----------
+   Not part of the static Figma composition: they exist only when motion is
+   allowed, so the reduced-motion page is exactly the Figma frame. */
+
+/* Warm light behind the centre cup — breathes in on the intro and swells
+   as the camera "dollies in" on scroll. */
+.hero__glow {
+  position: absolute;
+  left: calc(50% - 560 * var(--u));
+  top: calc(260 * var(--u));
+  width: calc(1120 * var(--u));
+  height: calc(900 * var(--u));
+  background: radial-gradient(closest-side, rgb(214 140 64 / 0.38), rgb(150 82 38 / 0.14) 55%, transparent 100%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Title characters (split for the intro / scroll scatter) */
+.hero__char {
+  display: inline-block;
+  will-change: transform;
+}
+.hero__line { perspective: calc(600 * var(--u)); }
+
+/* Floating beans: three depth planes. Far beans are small, soft and dim;
+   near beans are big and slightly out of focus, like a shallow depth of field. */
+.hero__bean {
+  position: absolute;
+  left: calc(50% + (var(--x) - 720) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--s) * var(--u));
+  aspect-ratio: 544 / 563;
+  pointer-events: none;
+}
+.hero__bean-inner,
+.hero__bean picture,
+.hero__bean img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero__bean img { rotate: var(--r); }
+.hero__bean[data-depth="1"] { z-index: 0; filter: blur(calc(1.6 * var(--u))) brightness(0.7); }
+.hero__bean[data-depth="2"] { z-index: 1; }
+.hero__bean[data-depth="3"] { z-index: 3; filter: blur(calc(2.4 * var(--u))) drop-shadow(0 calc(18 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / 0.35)); }
+
+/* Card-stack scroll scene (js/sections/hero.js, ≥1024px).
+   The hero stays pinned until About has slid fully over it. The extra scroll
+   room is reserved here, before any script runs, so pinning causes no layout
+   shift; it must match the ScrollTrigger (room = 60vh, pinSpacing: false). */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  html.js .hero { margin-bottom: 60vh; }
+  /* The stage is the card: it keeps the espresso while the surround turns white */
+  html.js .hero__stage { background: var(--color-bg-dark); }
+  /* While pinned the hero is position: fixed; its wrapper keeps the same
+     espresso behind the (absolute) header, so nothing reads as white. */
+  .pin-spacer:has(> .hero) { background: var(--color-bg-dark); }
+  /* About slides over the pinned hero */
+  html.js .about {
+    position: relative;
+    z-index: 1;
+    /* soft shadow on its leading edge while it slides over the hero card */
+    box-shadow: 0 calc(-40 * var(--u)) calc(70 * var(--u)) calc(-55 * var(--u)) rgb(20 10 5 / 0.45); /* only above: blur − offset − spread ≤ 0 below */
+  }
+}

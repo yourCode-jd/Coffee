@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Components — reusable across sections. Tokens only.
+   ========================================================================== */
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  font-size: var(--text-ui-size);
+  line-height: var(--text-ui-lh);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn--sm {
+  padding: var(--btn-sm-pad-y) var(--btn-sm-pad-x);
+  font-size: var(--text-ui-sm-size);
+  line-height: var(--text-ui-sm-lh);
+}
+
+/* ---------- Logo (Figma 50:378: 48px mark + wordmark, 8px gap) ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-inverse);
+}
+.logo__mark {
+  display: grid;
+  place-items: center;
+  width: var(--logo-mark-size);
+  height: var(--logo-mark-size);
+}
+.logo__mark img { width: 74.42%; height: auto; } /* Figma inset 12.5% / 13.08% */
+.logo__text {
+  font-family: var(--font-heading);
+  font-size: var(--text-logo-size);
+  line-height: var(--text-logo-lh);
+  text-transform: uppercase;
+}
+
+/* ---------- Curved ribbon (Figma text-on-path, rebuilt as live SVG text) ---------- */
+.ribbon {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.ribbon__band {
+  fill: none;
+  stroke: var(--color-roast);
+}
+.ribbon__text {
+  fill: var(--color-cream);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+/* ---------- Section title (Boldonse 48/86, centred, two hand-set lines) ----------
+   Each line is its own mask so js/motion.js revealLines() can raise it. */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-lh);
+  text-align: center;
+  text-transform: uppercase;
+}
+.section-title__line {
+  display: block;
+  overflow: hidden;
+}
+.section-title__line > span { display: inline-block; }
+@media (max-width: 767px) {
+  .section-title { font-size: 32px; line-height: 57px; } /* PROPOSED: same 86/48 ratio */
+}
