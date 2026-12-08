@@ -18,7 +18,8 @@ html.is-loading .loader {
      cover the viewport (max of 100% height / 1440:900 width ratio), but on
      narrow portrait screens cap it so the bean is ~80% of the width
      (bean ≈ 490px wide in the 1440 frame → 0.8 × 900/490 = 1.4694). */
-  --loader-h: min(max(100dvh, 100vw * 0.625), 100vw * 1.4694);
+  --loader-scale: 0.62; /* bean size: smaller than the full frame, so it doesn't overwhelm the first view */
+  --loader-h: calc(min(max(100dvh, 100vw * 0.625), 100vw * 1.4694) * var(--loader-scale));
   --loader-w: calc(var(--loader-h) * 746 / 900);   /* half image width */
   --loader-seam: calc(var(--loader-h) * 26 / 900); /* each half crosses centre by 26px */
 
