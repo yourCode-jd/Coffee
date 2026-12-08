@@ -127,3 +127,36 @@
   .site-footer__legal { flex-direction: column; gap: var(--space-16); text-align: center; }
   .site-footer__legal ul { flex-wrap: wrap; justify-content: center; gap: var(--space-8) var(--space-24); }
 }
+
+/* ---------- Motion layers (added by js/sections/footer.js; not in the
+   reduced-motion page) ---------- */
+/* Warm light behind the cup */
+.footer-art__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(620 * var(--u));
+  height: calc(560 * var(--u));
+  margin: calc(-280 * var(--u)) 0 0 calc(-310 * var(--u));
+  background: radial-gradient(closest-side, rgb(230 150 60 / 0.32), rgb(230 150 60 / 0.1) 55%, rgb(230 150 60 / 0) 100%);
+}
+
+/* Link text roll on hover: the word slides up and a copy rolls in from below */
+.footer-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.footer-roll > span {
+  display: block;
+  transition: transform 0.55s var(--ease-out);
+}
+.footer-roll > span + span {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+.footer-nav__link:hover .footer-roll > span,
+.footer-nav__link:focus-visible .footer-roll > span { transform: translateY(-100%); }

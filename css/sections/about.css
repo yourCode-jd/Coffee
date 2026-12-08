@@ -9,6 +9,7 @@
 
 .about {
   container-type: inline-size;
+  overflow-x: clip; /* on phones the cup's beans float past the screen edge; never let them widen the page */
   background: var(--color-bg-light);
   color: var(--color-text);
   padding-block: calc(120 * var(--u)) calc(96 * var(--u));

@@ -51,6 +51,7 @@
 /* ---------- Curved ribbon (Figma text-on-path, rebuilt as live SVG text) ---------- */
 .ribbon {
   position: absolute;
+  max-width: none; /* the 1440-frame curve is wider than a phone and must run off both edges; base.css caps svg at 100% */
   overflow: visible;
   pointer-events: none;
 }

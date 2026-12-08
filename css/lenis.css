@@ -3,6 +3,12 @@ html.lenis body {
   height: auto;
 }
 
+/* Lenis drives the scroll position itself, so the browser must not also
+   adjust it (scroll anchoring nudges the scroll when layout above the
+   viewport changes, Lenis pulls it back, and the page jitters — seen at
+   the footer). */
+html.lenis { overflow-anchor: none; }
+
 .lenis:not(.lenis-autoToggle).lenis-stopped {
   overflow: clip;
 }

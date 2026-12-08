@@ -135,7 +135,10 @@
     overflow: hidden;
   }
   /* cover + zoom so only the wood shows (frame edge and shadow cropped off) */
-  .testi__tray img { object-fit: cover; transform: scale(1.3); }
+  /* the wood spans y 40–415 of the 498px image (rim + shadow below), so the
+     zoom is centred on the wood (45%), not the image, and goes far enough
+     to keep the rim out of view on every phone width */
+  .testi__tray img { object-fit: cover; transform: scale(1.5); transform-origin: 50% 45%; }
   .testi__quote {
     position: relative;
     left: auto;
@@ -149,4 +152,30 @@
   .testi__name { font-size: var(--text-name-size); line-height: var(--text-name-lh); }
   .testi__role { font-size: var(--text-meta-size); line-height: var(--text-meta-lh); }
   .testi__splash { top: calc(var(--tray-top) + 80px); }
+}
+
+/* ---------- Motion layers (added by js/sections/testimonials.js; not in
+   the reduced-motion page) ---------- */
+/* A band of light that sweeps across the wood, masked to the tray's own
+   shape (JS sets --tray-mask to the tray image the browser loaded). */
+.testi__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: var(--tray-mask) center / 100% 100% no-repeat;
+          mask: var(--tray-mask) center / 100% 100% no-repeat;
+}
+.testi__sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgb(255 255 255 / 0) 35%, rgb(255 236 200 / 0.4) 50%, rgb(255 255 255 / 0) 65%);
+  transform: translateX(var(--sheen-x, -110%));
+}
+.testi__quote { z-index: 1; }
+@media (max-width: 767px) {
+  /* the board crops the tray here, so the sweep just fills the board */
+  .testi__sheen { -webkit-mask: none; mask: none; }
 }

@@ -129,3 +129,32 @@
     aspect-ratio: 340 / 410;
   }
 }
+
+/* ---------- Motion layers (added by js/sections/moment.js; not in the
+   reduced-motion page) ---------- */
+
+/* Coffee beans that burst out of the cup into the gaps between the photos:
+   placed in the mark's 668 × 308 box (frame units). */
+.moment__bean {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--s) * var(--u));
+  aspect-ratio: 544 / 563;
+}
+.moment__bean-inner,
+.moment__bean picture,
+.moment__bean img { display: block; width: 100%; height: 100%; }
+.moment__bean img { rotate: var(--r); filter: drop-shadow(0 calc(10 * var(--u)) calc(12 * var(--u)) rgb(40 20 10 / 0.3)); }
+.moment__bean[data-depth="1"] img { filter: blur(1px) drop-shadow(0 calc(6 * var(--u)) calc(8 * var(--u)) rgb(40 20 10 / 0.25)); }
+
+/* Light glare that follows the cursor over a photo (desktop, mouse) */
+.moment__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / 0.35), rgb(255 248 236 / 0.08) 35%, rgb(255 255 255 / 0) 60%);
+  opacity: 0;
+  pointer-events: none;
+}

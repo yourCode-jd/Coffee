@@ -145,3 +145,77 @@
   .why__cards { grid-template-columns: minmax(0, 1fr); }
   .why-card { padding: var(--card-pad); }
 }
+
+/* ---------- Motion-only layers (created by js/sections/why.js) ---------- */
+
+/* Warm light behind the cup */
+.why__glow {
+  position: absolute;
+  left: calc(50% - 420 * var(--u));
+  top: calc(380 * var(--u));
+  width: calc(840 * var(--u));
+  height: calc(760 * var(--u));
+  background: radial-gradient(closest-side, rgb(214 140 64 / 0.32), rgb(150 82 38 / 0.12) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Orbit ring + connectors, drawn in the 1440 × 1260 frame (desktop layout) */
+.why__orbit {
+  position: absolute;
+  left: calc(50% - 720 * var(--u));
+  top: 0;
+  width: calc(1440 * var(--u));
+  height: calc(1260 * var(--u));
+  overflow: visible;
+  pointer-events: none;
+}
+.why__ring,
+.why__link {
+  fill: none;
+  stroke: var(--color-cream, #fee8b5);
+  stroke-width: 1.5; /* frame units: scales with the composition */
+}
+.why__ring { stroke-opacity: 0.22; }
+.why__link { stroke-opacity: 0.4; }
+.why__dot { fill: var(--color-accent); }
+
+/* Beans travelling the orbit: a square the size of the ring, centred on the
+   cup, rotated by JS; each bean sits on the ring at its own angle. */
+.why__orbit-beans {
+  position: absolute;
+  left: calc(50% + (720 - 270 - 720) * var(--u));
+  top: calc((750 - 270) * var(--u));
+  width: calc(540 * var(--u));
+  height: calc(540 * var(--u));
+  pointer-events: none;
+}
+.why__orbit-bean {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * var(--u));
+  aspect-ratio: 544 / 563;
+  margin: calc(var(--s) * var(--u) / -2) 0 0 calc(var(--s) * var(--u) / -2);
+  transform: rotate(var(--a)) translateX(calc(270 * var(--u)));
+}
+.why__orbit-bean picture,
+.why__orbit-bean img { display: block; width: 100%; height: 100%; }
+.why__orbit-bean img { rotate: var(--r); filter: drop-shadow(0 calc(8 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / 0.35)); }
+
+/* Card spotlight that follows the cursor (desktop, mouse) */
+.why--spotlight .why-card { isolation: isolate; }
+.why--spotlight .why-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(calc(260 * var(--u)) circle at var(--sx, 50%) var(--sy, 50%), rgb(254 232 181 / 0.12), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgb(254 232 181 / 0.0);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.why--spotlight .why-card:hover::before {
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px rgb(254 232 181 / 0.18);
+}
